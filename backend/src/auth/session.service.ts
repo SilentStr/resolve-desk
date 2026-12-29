@@ -31,7 +31,17 @@ export class SessionService {
   me(userId: string) {
     return this.prisma.user.findUniqueOrThrow({
       where: { id: userId },
-      select: { id: true, email: true, name: true },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        memberships: {
+          select: {
+            role: true,
+            organization: { select: { id: true, name: true } },
+          },
+        },
+      },
     });
   }
 }
